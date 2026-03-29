@@ -3,109 +3,91 @@
 ## 1. Model Name  
 
 Give your model a short, descriptive name.  
-Example: **VibeFinder 1.0**  
+Example: **VibeMatch 1.0**
 
 ---
 
 ## 2. Intended Use  
 
-Describe what your recommender is designed to do and who it is for. 
+This model recommends 3–5 songs from a small CSV catalog based on a user’s preferences, including genre, mood, energy, danceability, relaxation, and acoustic preference.
 
-Prompts:  
-
-- What kind of recommendations does it generate  
-- What assumptions does it make about the user  
-- Is this for real users or classroom exploration  
+It assumes users can describe their music taste using these features. The system is intended for classroom learning and experimentation, not for real users or production environments.
 
 ---
 
 ## 3. How the Model Works  
 
-Explain your scoring approach in simple language.  
+The recommender scores each song by comparing it to a user profile.
 
-Prompts:  
+It looks at features such as genre, mood, energy, danceability, relaxation, tempo, and acousticness. Songs receive points for matching the user’s favorite genre and mood. It also calculates how close a song’s energy, danceability, and relaxation are to the user’s target values.
 
-- What features of each song are used (genre, energy, mood, etc.)  
-- What user preferences are considered  
-- How does the model turn those into a score  
-- What changes did you make from the starter logic  
+If a song does not match the user’s preferred genre, a penalty is applied to reduce its score. A small amount of randomness is added to avoid identical rankings.
 
-Avoid code here. Pretend you are explaining the idea to a friend who does not program.
+During development, I adjusted the scoring by reducing the influence of energy and increasing the penalty for genre mismatches. I also added a final scaling step to lower scores for songs outside the preferred genre, which improved recommendation accuracy.
 
 ---
 
 ## 4. Data  
 
-Describe the dataset the model uses.  
+The dataset contains 22 songs stored in songs.csv.
 
-Prompts:  
+Each song includes features such as genre, mood, energy, tempo, valence, danceability, acousticness, and relaxation. I added additional songs to increase diversity, but the dataset is still small and limited.
 
-- How many songs are in the catalog  
-- What genres or moods are represented  
-- Did you add or remove data  
-- Are there parts of musical taste missing in the dataset  
+It does not include important aspects of music like lyrics, language, or popularity, which means the recommendations are simplified and not fully realistic.
 
 ---
 
 ## 5. Strengths  
 
-Where does your system seem to work well  
+The system works well for users with clear and consistent preferences. For example, the “Chill Lofi” profile consistently received recommendations that matched the expected genre and vibe.
 
-Prompts:  
+The scoring system is transparent and easy to understand, and the explanation output helps show why each song was recommended.
 
-- User types for which it gives reasonable results  
-- Any patterns you think your scoring captures correctly  
-- Cases where the recommendations matched your intuition  
+After adjusting the weights, the model improved its ability to rank genre-matching songs higher and create a clear separation between strong and weak matches. 
 
 ---
 
 ## 6. Limitations and Bias 
 
-Where the system struggles or behaves unfairly. 
+The system shows a strong bias toward genre matching, which can cause it to ignore songs that match other features like mood or energy.
 
-Prompts:  
+It can also over-prioritize certain features. During testing, high-energy songs appeared across multiple user profiles even when the genre did not match, showing that energy can dominate the scoring if not balanced properly.
 
-- Features it does not consider  
-- Genres or moods that are underrepresented  
-- Cases where the system overfits to one preference  
-- Ways the scoring might unintentionally favor some users  
+The model tends to create a filter bubble for users with specific preferences, returning very similar songs with limited diversity.
+
+It does not handle conflicting preferences well. When a user profile includes mixed or contradictory inputs, the system tends to favor one feature (such as genre or acousticness) instead of balancing all preferences.
+
+Finally, the small dataset limits diversity and may bias results toward the most common genres in the catalog.
 
 ---
 
 ## 7. Evaluation  
 
-How you checked whether the recommender behaved as expected. 
+I tested the recommender using several user profiles, including “Chill Lofi,” “High-Energy Pop,” “Deep Intense Rock,” and a conflicting edge-case profile.
 
-Prompts:  
+I examined the top 5 recommendations for each profile and checked whether they matched the expected genre and vibe. One key issue I found was that a high-energy song appeared across multiple profiles, even when it did not match the genre.
 
-- Which user profiles you tested  
-- What you looked for in the recommendations  
-- What surprised you  
-- Any simple tests or comparisons you ran  
+To test the system further, I modified the scoring by increasing the importance of energy. This caused high-energy songs to dominate the results. After adding a stronger penalty for genre mismatches and adjusting weights, the recommendations became more accurate and better aligned with user preferences.
 
-No need for numeric metrics unless you created some.
+The updated system also created a clearer gap between top-ranked songs and lower-ranked ones, making the results easier to interpret.
 
 ---
 
 ## 8. Future Work  
 
-Ideas for how you would improve the model next.  
-
-Prompts:  
-
-- Additional features or preferences  
-- Better ways to explain recommendations  
-- Improving diversity among the top results  
-- Handling more complex user tastes  
+Expand the dataset to include more songs and genres
+Add features like lyrics, popularity, or user listening history
+Improve handling of conflicting preferences
+Increase diversity in recommendations to avoid repetition
 
 ---
 
 ## 9. Personal Reflection  
 
-A few sentences about your experience.  
+This project showed me how small changes in scoring weights can have a big impact on recommendations. Adjusting features like energy and genre completely changed which songs appeared at the top.
 
-Prompts:  
+I was surprised that a simple rule-based system could still feel like a real recommender. In many cases, the results matched my expectations, especially for clear user profiles.
 
-- What you learned about recommender systems  
-- Something unexpected or interesting you discovered  
-- How this changed the way you think about music recommendation apps  
+I also learned that bias can easily appear in systems like this. For example, high-energy songs were initially recommended too often across different profiles. Fixing this required carefully balancing the scoring logic.
+
+If I continued this project, I would focus on improving how the system handles more complex and conflicting preferences and adding more data to make the recommendations more realistic.

@@ -1,0 +1,77 @@
+Loaded songs: 22
+
+==================================================
+Top recommendations for Chill Lofi listener (Strategy: genre_first)
+==================================================
+
++--------+-----------------+----------------+---------+---------+----------------------------------------+
+|   Rank | Song            | Artist         | Genre   |   Score | Reasons                                |
++========+=================+================+=========+=========+========================================+
+|      1 | Library Rain    | Paper Lanterns | lofi    |   0.767 | Matches your favorite genre, fits your |
+|        |                 |                |         |         | mood, acoustic feel.                   |
+|      2 | Midnight Coding | LoRoom         | lofi    |   0.689 | Matches your favorite genre, fits your |
+|        |                 |                |         |         | mood, acoustic feel.                   |
+|      3 | Lofi Sunrise    | Chill Vibes    | lofi    |   0.685 | Matches your favorite genre, fits your |
+|        |                 |                |         |         | mood, acoustic feel.                   |
+|      4 | Study Breeze    | Quiet Harbor   | lofi    |   0.628 | Matches your favorite genre, acoustic  |
+|        |                 |                |         |         | feel.                                  |
+|      5 | Focus Flow      | LoRoom         | lofi    |   0.505 | Matches your favorite genre, acoustic  |
+|        |                 |                |         |         | feel.                                  |
++--------+-----------------+----------------+---------+---------+----------------------------------------+
+
+==================================================
+Top recommendations for High-Energy Pop listener (Strategy: energy_focused)
+==================================================
+
++--------+----------------+-----------------+-----------+---------+------------------------------------------+
+|   Rank | Song           | Artist          | Genre     |   Score | Reasons                                  |
++========+================+=================+===========+=========+==========================================+
+|      1 | Golden Hour    | Mirage Mile     | pop       |   0.725 | High energy match, danceable, fits your  |
+|        |                |                 |           |         | mood, matches a detailed mood tag,       |
+|        |                |                 |           |         | matches your favorite genre, popular     |
+|        |                |                 |           |         | track, from the 2010s era.               |
+|      2 | Sunrise City   | Neon Echo       | pop       |   0.609 | High energy match, danceable, fits your  |
+|        |                |                 |           |         | mood, matches your favorite genre,       |
+|        |                |                 |           |         | popular track, from the 2010s era.       |
+|      3 | Rooftop Lights | Indigo Parade   | indie pop |   0.591 | High energy match, danceable, fits your  |
+|        |                |                 |           |         | mood, popular track, from the 2010s era. |
+|      4 | Electric Pulse | Synthwave Stars | synthwave |   0.56  | High energy match, danceable, popular    |
+|        |                |                 |           |         | track, from the 2010s era.               |
+|      5 | Gym Hero       | Max Pulse       | pop       |   0.55  | High energy match, danceable, matches    |
+|        |                |                 |           |         | your favorite genre, popular track, from |
+|        |                |                 |           |         | the 2010s era.                           |
++--------+----------------+-----------------+-----------+---------+------------------------------------------+
+
+==================================================
+Top recommendations for Deep Intense Rock listener (Strategy: mood_first)
+==================================================
+
++--------+------------------+---------------+-----------+---------+-----------------------------------------+
+|   Rank | Song             | Artist        | Genre     |   Score | Reasons                                 |
++========+==================+===============+===========+=========+=========================================+
+|      1 | Storm Runner     | Voltline      | rock      |   0.747 | Fits your mood, matches your favorite   |
+|        |                  |               |           |         | genre, from the 2010s era.              |
+|      2 | Gym Hero         | Max Pulse     | pop       |   0.704 | Fits your mood, popular track, from the |
+|        |                  |               |           |         | 2010s era.                              |
+|      3 | Thunder Engine   | Rivet Riot    | rock      |   0.666 | Fits your mood, matches your favorite   |
+|        |                  |               |           |         | genre, from the 2010s era.              |
+|      4 | Night Drive Loop | Neon Echo     | synthwave |   0.457 | Popular track, from the 2010s era.      |
+|      5 | Rooftop Lights   | Indigo Parade | indie pop |   0.44  | Popular track, from the 2010s era.      |
++--------+------------------+---------------+-----------+---------+-----------------------------------------+
+
+==================================================
+Top recommendations for Conflicting Edge Case listener (Strategy: genre_first)
+==================================================
+
++--------+---------------------+--------------+---------+---------+---------------------------------------+
+|   Rank | Song                | Artist       | Genre   |   Score | Reasons                               |
++========+=====================+==============+=========+=========+=======================================+
+|      1 | City Nights         | Rhythm Alley | jazz    |   0.639 | Matches your favorite genre, acoustic |
+|        |                     |              |         |         | feel.                                 |
+|      2 | Late Night Firefly  | Noir Street  | jazz    |   0.574 | Matches your favorite genre, acoustic |
+|        |                     |              |         |         | feel.                                 |
+|      3 | Coffee Shop Stories | Slow Stereo  | jazz    |   0.561 | Matches your favorite genre, acoustic |
+|        |                     |              |         |         | feel.                                 |
+|      4 | Study Breeze        | Quiet Harbor | lofi    |   0.349 | Acoustic feel.                        |
+|      5 | Sunrise City        | Neon Echo    | pop     |   0.33  | Popular track, from the 2010s era.    |
++--------+---------------------+--------------+---------+---------+---------------------------------------+

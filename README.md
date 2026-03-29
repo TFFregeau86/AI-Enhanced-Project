@@ -2,32 +2,89 @@
 
 ## Project Summary
 
-In this project you will build and explain a small music recommender system.
-
-Your goal is to:
-
-- Represent songs and a user "taste profile" as data
-- Design a scoring rule that turns that data into recommendations
-- Evaluate what your system gets right and wrong
-- Reflect on how this mirrors real world AI recommenders
-
-Replace this paragraph with your own summary of what your version does.
+This version implements a Python CLI-first music recommender simulation.
+It scores songs from a small CSV catalog against user profiles based on genre,
+mood, energy, danceability, relaxation, and acoustic preference.
+The system explains why each song was recommended, allowing easy exploration
+of different user tastes.
 
 ---
 
 ## How The System Works
 
-Explain your design in plain language.
+### 1. Dataset
+The system uses a CSV of songs with features such as:  
+`genre`, `mood`, `energy`, `tempo_bpm`, `valence`, `danceability`, `acousticness`, `relaxation`.  
 
-Some prompts to answer:
+- The dataset was expanded to include 5–10 additional songs for diversity.  
+- Numerical features are scaled from `0.0–1.0`.  
 
-- What features does each `Song` use in your system
-  - For example: genre, mood, energy, tempo
-- What information does your `UserProfile` store
-- How does your `Recommender` compute a score for each song
-- How do you choose which songs to recommend
+---
 
-You can include a simple diagram or bullet list if helpful.
+### 2. User Profiles
+Each user profile contains preferences such as:  
+- Favorite genre and mood  
+- Target energy, danceability, relaxation  
+- Acoustic preference (`True`/`False`)  
+
+**Example: Chill Lofi**
+```text
+favorite_genre: lofi
+favorite_mood: chill
+target_energy: 0.35
+target_danceability: 0.35
+target_relaxation: 0.9
+likes_acoustic: True
+
+### 3. Algorithm Recipe
+Each song is scored according to a weighted formula:
+
+
+Total Score = 3genre_match + 2mood_match
++ 3energy_similarity
++ 2danceability_similarity
++ 2relaxation_similarity
++ 1acoustic_bonus
+
+
+**Feature Scoring Details:**
+- **Genre & Mood:** Exact match = full points, else 0.  
+- **Energy, Danceability, Relaxation:** Score decreases linearly as the song value moves away from user preference:  
+
+
+score_feature = max(0, 1 - |song_value - user_pref|) * weight
+- **Acoustic preference:** Adds a bonus if the user likes acoustic and the song is acoustic.
+
+---
+
+### 4. Data Flow
+1. Load songs from CSV into memory.  
+2. For each song:
+   - Compare against the user profile.  
+   - Calculate a numeric score based on the algorithm recipe.  
+   - Generate an explanation string for why the song was scored that way.  
+3. Sort all songs by score (descending).  
+4. Return the top K recommendations.
+
+---
+
+### 5. Potential Biases
+- Genre is heavily weighted, which might **ignore great songs in other genres** that match mood or energy.  
+- Numerical preferences assume linear similarity, which may not reflect subjective “vibe.”  
+- Users who like acoustic music may see skewed results if most songs are electric.
+
+---
+
+### 6. Data Flow Visualization (Mermaid.js)
+
+```mermaid
+flowchart TD
+    A[Load songs.csv] --> B[Iterate through each song]
+    B --> C[Compare song to user profile]
+    C --> D[Calculate feature scores: genre, mood, energy, danceability, relaxation, acoustic]
+    D --> E[Sum weighted scores & create explanation string]
+    E --> F[Sort songs by score descending]
+    F --> G[Return top K recommendations]
 
 ---
 
@@ -68,25 +125,18 @@ You can add more tests in `tests/test_recommender.py`.
 
 ## Experiments You Tried
 
-Use this section to document the experiments you ran. For example:
-
-- What happened when you changed the weight on genre from 2.0 to 0.5
-- What happened when you added tempo or valence to the score
-- How did your system behave for different types of users
+Reduced genre weight from 3 → 2 to increase recommendation diversity.
+Added slight randomness to prevent identical top results.
+Tested multiple profiles (Chill Lofi, Intense Rock) to validate scoring logic and explanation output.
 
 ---
 
 ## Limitations and Risks
 
-Summarize some limitations of your recommender.
-
-Examples:
-
-- It only works on a tiny catalog
-- It does not understand lyrics or language
-- It might over favor one genre or mood
-
-You will go deeper on this in your model card.
+Strong bias toward genre matching can ignore songs that match mood or energy but are in a different genre.
+Linear scoring may not fully capture subjective “vibe.”
+Acoustic preference skews results when catalog is mostly electric.
+Small catalog only; no consideration for lyrics, language, or popularity.
 
 ---
 
@@ -96,17 +146,16 @@ Read and complete `model_card.md`:
 
 [**Model Card**](model_card.md)
 
-Write 1 to 2 paragraphs here about what you learned:
-
-- about how recommenders turn data into predictions
-- about where bias or unfairness could show up in systems like this
+Building this system highlighted how even simple weighted scoring produces meaningful recommendations.
+Genre bias strongly impacts results, emphasizing the need to balance multiple user preferences.
+This simulation illustrates the trade-offs real-world recommenders make, where subjective judgment still matters.
 
 
 ---
 
 ## 7. `model_card_template.md`
 
-Combines reflection and model card framing from the Module 3 guidance. :contentReference[oaicite:2]{index=2}  
+[**Model Card**](model_card.md) – details the algorithm, intended use, strengths, limitations, and reflection.
 
 ```markdown
 # 🎧 Model Card - Music Recommender Simulation
@@ -121,91 +170,85 @@ Give your recommender a name, for example:
 
 ## 2. Intended Use
 
-- What is this system trying to do
-- Who is it for
+This model recommends 3–5 songs from a small CSV catalog based on a user’s preferred genre, mood, and target energy, danceability, and relaxation.
 
-Example:
-
-> This model suggests 3 to 5 songs from a small catalog based on a user's preferred genre, mood, and energy level. It is for classroom exploration only, not for real users.
+It is intended for classroom learning and experimentation, not for production use or real users.
 
 ---
 
 ## 3. How It Works (Short Explanation)
 
-Describe your scoring logic in plain language.
+The recommender scores each song based on how well it matches the user’s preferences:
 
-- What features of each song does it consider
-- What information about the user does it use
-- How does it turn those into a number
-
-Try to avoid code in this section, treat it like an explanation to a non programmer.
+Features considered: genre, mood, energy, danceability, relaxation, acousticness.
+User input: favorite genre and mood, target energy, danceability, relaxation, and acoustic preference.
+Scoring: Each song gets points for matching genre and mood, closeness to target energy/danceability/relaxation, and acoustic preference. A small random factor ensures diversity. Songs are ranked by their total score, and the top results are returned with explanations for why they were chosen.
 
 ---
 
 ## 4. Data
 
-Describe your dataset.
-
-- How many songs are in `data/songs.csv`
-- Did you add or remove any songs
-- What kinds of genres or moods are represented
-- Whose taste does this data mostly reflect
+Number of songs: 22 in data/songs.csv.
+Modifications: Added extra songs for diversity.
+Genres/Moods represented: lofi, rock, pop, chill, intense, etc.
+Taste reflected: Mostly generic preferences aimed at demonstrating scoring logic; not tied to any real users.
 
 ---
 
 ## 5. Strengths
 
-Where does your recommender work well
-
-You can think about:
-- Situations where the top results "felt right"
-- Particular user profiles it served well
-- Simplicity or transparency benefits
+Provides transparent explanations for each recommendation.
+Works well for small catalogs with clearly defined user profiles.
+Easy to experiment with weights, energy, or mood adjustments.
+Simple, understandable scoring system.
 
 ---
 
 ## 6. Limitations and Bias
 
-Where does your recommender struggle
+I tested the recommender system using several user profiles, including “Chill Lofi,” “High-Energy Pop,” “Deep Intense Rock,” and a conflicting edge-case profile with mixed preferences.
 
-Some prompts:
-- Does it ignore some genres or moods
-- Does it treat all users as if they have the same taste shape
-- Is it biased toward high energy or one genre by default
-- How could this be unfair if used in a real product
+For the “Chill Lofi” profile, the recommendations were highly accurate, consistently returning lofi-style tracks with matching mood and acoustic qualities. However, the results were very similar to each other, showing a lack of diversity and suggesting a potential filter bubble effect.
+
+The “High-Energy Pop” and “Deep Intense Rock” profiles produced mostly relevant top results, but some unexpected songs appeared lower in the rankings. Notably, the song “Gym Hero” appeared in both profiles despite not matching the rock genre. This suggests that features like energy and danceability may be weighted too strongly, allowing high-energy songs to rank well even when genre alignment is weak.
+
+The conflicting edge-case profile revealed a limitation in the scoring logic. When given contradictory preferences, the system defaulted to certain features (such as acoustic or genre) rather than balancing all inputs effectively. As a result, the recommendations did not fully reflect the intended high-energy aspect of the profile.
+
+Overall, the system performs well for clear and consistent preferences but struggles with diversity, feature balance, and conflicting inputs.
 
 ---
 
 ## 7. Evaluation
 
-How did you check your system
+I tested the recommender system using several user profiles, including “Chill Lofi,” “High-Energy Pop,” “Deep Intense Rock,” and a conflicting edge-case profile with mixed preferences.
 
-Examples:
-- You tried multiple user profiles and wrote down whether the results matched your expectations
-- You compared your simulation to what a real app like Spotify or YouTube tends to recommend
-- You wrote tests for your scoring logic
+For the “Chill Lofi” profile, the system produced highly accurate results, consistently recommending songs that matched the user’s preferred genre, mood, and acoustic qualities. However, the recommendations were very similar to each other, indicating limited diversity and a potential filter bubble effect.
 
-You do not need a numeric metric, but if you used one, explain what it measures.
+For the “High-Energy Pop” and “Deep Intense Rock” profiles, the system showed clear improvement after adjusting the scoring logic. Songs that matched the user’s preferred genre ranked significantly higher, while mismatched songs received noticeably lower scores. For example, the track “Gym Hero” previously appeared across multiple profiles with relatively high rankings, but after introducing a stronger genre penalty, it dropped in rank for non-matching genres. This demonstrates better alignment between recommendations and user preferences.
+
+The updated scoring also created a clearer separation between strong and weak matches. In the “Deep Intense Rock” profile, the top two songs scored around 0.80, while lower-ranked songs dropped sharply, making the ranking more interpretable and meaningful.
+
+However, the system still struggles with conflicting preferences. In the edge-case profile, where user inputs included contradictory features, the recommender defaulted to certain attributes (such as genre or acoustic qualities) while ignoring others like energy. This suggests the model does not effectively balance competing signals.
+
+Overall, the system performs well for clear and consistent preferences and improved significantly after tuning feature weights, but it still has limitations in handling conflicting inputs and maintaining diversity.
 
 ---
 
 ## 8. Future Work
 
-If you had more time, how would you improve this recommender
-
-Examples:
-
-- Add support for multiple users and "group vibe" recommendations
-- Balance diversity of songs instead of always picking the closest match
-- Use more features, like tempo ranges or lyric themes
+Add support for multiple users or group recommendations.
+Introduce diversity weighting so less popular genres aren’t ignored.
+Include additional song features like tempo ranges or lyric sentiment.
+Integrate larger datasets or connect to streaming APIs.
 
 ---
 
 ## 9. Personal Reflection
 
-A few sentences about what you learned:
+This project showed me how small changes in scoring weights can have a big impact on recommendations. Adjusting features like energy and genre completely changed which songs appeared at the top.
 
-- What surprised you about how your system behaved
-- How did building this change how you think about real music recommenders
-- Where do you think human judgment still matters, even if the model seems "smart"
+I was surprised that a simple rule-based system could still feel like a real recommender. In many cases, the results matched my expectations, especially for clear user profiles.
 
+I also learned that bias can easily appear in systems like this. For example, high-energy songs were initially recommended too often across different profiles. Fixing this required carefully balancing the scoring logic.
+
+If I continued this project, I would focus on improving how the system handles more complex and conflicting preferences and adding more data to make the recommendations more realistic.
